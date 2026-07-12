@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "fieldfleet.config.v1",
+  "artifactRoot": "/var/lib/field-fleet/evidence",
+  "members": [
+    {
+      "id": "stable-canary",
+      "track": "stable",
+      "stateDir": "/var/lib/field-fleet/state/stable",
+      "upgrade": {"argv": ["/opt/field-fleet/bin/field-adapter", "upgrade", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 1800, "contract": "kova.run.receipt.v1"},
+      "smoke": {"argv": ["/opt/field-fleet/bin/field-adapter", "smoke", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 900, "contract": "kova.report.v1"},
+      "channels": [
+        {"id": "telegram-crabline", "mode": "mock", "providerId": "crabline-mock", "crablineMode": "roundtrip", "command": {"argv": ["/opt/field-fleet/bin/field-adapter", "channel", "--lane", "{laneId}", "--mode", "{channelMode}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 300, "contract": "crabline.result.v1"}},
+        {"id": "telegram-field", "mode": "live", "providerId": "crabline-live", "crablineMode": "roundtrip", "command": {"argv": ["/opt/field-fleet/bin/field-adapter", "channel", "--lane", "{laneId}", "--mode", "{channelMode}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 300, "contract": "crabline.result.v1"}}
+      ],
+      "providers": [
+        {"id": "ollama-q4-native", "engine": "ollama", "model": "qwen3", "quantization": "Q4_K_M", "toolCalling": "native", "command": {"argv": ["/opt/field-fleet/bin/field-adapter", "provider", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 600, "contract": "fieldfleet.provider.receipt.v1"}},
+        {"id": "vllm-fp16-prompt", "engine": "vllm", "model": "qwen3", "quantization": "FP16", "toolCalling": "prompt", "command": {"argv": ["/opt/field-fleet/bin/field-adapter", "provider", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 600, "contract": "fieldfleet.provider.receipt.v1"}},
+        {"id": "llamacpp-q8-none", "engine": "llama.cpp", "model": "qwen3", "quantization": "Q8_0", "toolCalling": "none", "command": {"argv": ["/opt/field-fleet/bin/field-adapter", "provider", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 600, "contract": "fieldfleet.provider.receipt.v1"}}
+      ],
+      "soak": {"argv": ["/opt/field-fleet/bin/field-adapter", "soak", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 7200, "contract": "kova.report.v1"}
+    },
+    {
+      "id": "beta-canary",
+      "track": "beta",
+      "stateDir": "/var/lib/field-fleet/state/beta",
+      "upgrade": {"argv": ["/opt/field-fleet/bin/field-adapter", "upgrade", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 1800, "contract": "kova.run.receipt.v1"},
+      "smoke": {"argv": ["/opt/field-fleet/bin/field-adapter", "smoke", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 900, "contract": "kova.report.v1"},
+      "channels": [],
+      "providers": [],
+      "soak": {"argv": ["/opt/field-fleet/bin/field-adapter", "soak", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 7200, "contract": "kova.report.v1"}
+    },
+    {
+      "id": "dev-canary",
+      "track": "dev",
+      "stateDir": "/var/lib/field-fleet/state/dev",
+      "upgrade": {"argv": ["/opt/field-fleet/bin/field-adapter", "upgrade", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 1800, "contract": "kova.run.receipt.v1"},
+      "smoke": {"argv": ["/opt/field-fleet/bin/field-adapter", "smoke", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 900, "contract": "kova.report.v1"},
+      "channels": [],
+      "providers": [],
+      "soak": {"argv": ["/opt/field-fleet/bin/field-adapter", "soak", "--track", "{track}", "--state", "{stateDir}", "--output", "{contractPath}"], "timeoutSeconds": 7200, "contract": "kova.report.v1"}
+    }
+  ]
+}

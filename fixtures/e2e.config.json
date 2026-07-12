@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "fieldfleet.config.v1",
+  "artifactRoot": "__ROOT__/artifacts",
+  "members": [
+    {
+      "id": "stable-canary",
+      "track": "stable",
+      "stateDir": "__ROOT__/state/stable",
+      "upgrade": {
+        "argv": ["__DRIVER__", "--phase", "upgrade", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--reject-env", "FIELD_FLEET_TEST_SECRET"],
+        "timeoutSeconds": 10,
+        "contract": "kova.run.receipt.v1"
+      },
+      "smoke": {
+        "argv": ["__DRIVER__", "--phase", "smoke", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}"],
+        "timeoutSeconds": 10,
+        "contract": "kova.report.v1"
+      },
+      "channels": [
+        {
+          "id": "crabline-telegram",
+          "mode": "mock",
+          "providerId": "crabline-mock",
+          "crablineMode": "roundtrip",
+          "command": {
+            "argv": ["__DRIVER__", "--phase", "channel", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--channel-mode", "{channelMode}"],
+            "timeoutSeconds": 10,
+            "contract": "crabline.result.v1"
+          }
+        },
+        {
+          "id": "telegram-real",
+          "mode": "live",
+          "providerId": "crabline-live",
+          "crablineMode": "roundtrip",
+          "command": {
+            "argv": ["__DRIVER__", "--phase", "channel", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--channel-mode", "{channelMode}"],
+            "timeoutSeconds": 10,
+            "contract": "crabline.result.v1"
+          }
+        }
+      ],
+      "providers": [
+        {
+          "id": "ollama-q4-native",
+          "engine": "ollama",
+          "model": "fixture-model",
+          "quantization": "Q4_K_M",
+          "toolCalling": "native",
+          "command": {
+            "argv": ["__DRIVER__", "--phase", "provider", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}"],
+            "timeoutSeconds": 10,
+            "contract": "fieldfleet.provider.receipt.v1"
+          }
+        },
+        {
+          "id": "vllm-fp16-prompt",
+          "engine": "vllm",
+          "model": "fixture-model",
+          "quantization": "FP16",
+          "toolCalling": "prompt",
+          "command": {
+            "argv": ["__DRIVER__", "--phase", "provider", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}"],
+            "timeoutSeconds": 10,
+            "contract": "fieldfleet.provider.receipt.v1"
+          }
+        },
+        {
+          "id": "llamacpp-q8-none",
+          "engine": "llama.cpp",
+          "model": "fixture-model",
+          "quantization": "Q8_0",
+          "toolCalling": "none",
+          "command": {
+            "argv": ["__DRIVER__", "--phase", "provider", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}"],
+            "timeoutSeconds": 10,
+            "contract": "fieldfleet.provider.receipt.v1"
+          }
+        }
+      ],
+      "soak": {
+        "argv": ["__DRIVER__", "--phase", "soak", "--state", "{stateDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}"],
+        "timeoutSeconds": 10,
+        "contract": "kova.report.v1"
+      }
+    }
+  ]
+}
