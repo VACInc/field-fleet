@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "fieldfleet.config.v1",
+  "artifactRoot": "/home/crabbox/field-canary/evidence",
+  "members": [
+    {
+      "id": "openclaw-stable",
+      "track": "stable",
+      "stateDir": "/home/crabbox/field-canary/member-state",
+      "upgrade": {
+        "argv": ["/home/crabbox/field-canary/bin/openclaw-live-adapter", "--phase", "upgrade", "--state", "{stateDir}", "--artifact-dir", "{artifactDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}"],
+        "timeoutSeconds": 60,
+        "contract": "kova.run.receipt.v1"
+      },
+      "smoke": {
+        "argv": ["/home/crabbox/field-canary/bin/openclaw-live-adapter", "--phase", "smoke", "--state", "{stateDir}", "--artifact-dir", "{artifactDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}"],
+        "timeoutSeconds": 60,
+        "contract": "kova.report.v1"
+      },
+      "channels": [],
+      "providers": [
+        {
+          "id": "minimax-m3",
+          "engine": "hosted",
+          "model": "MiniMax-M3",
+          "quantization": "provider-managed",
+          "toolCalling": "native",
+          "command": {
+            "argv": ["/home/crabbox/field-canary/bin/openclaw-live-adapter", "--phase", "provider", "--state", "{stateDir}", "--artifact-dir", "{artifactDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}", "--lane", "{laneId}", "--engine", "{engine}", "--model", "{model}", "--quantization", "{quantization}", "--tool-calling", "{toolCalling}"],
+            "timeoutSeconds": 180,
+            "contract": "fieldfleet.provider.receipt.v1"
+          }
+        }
+      ],
+      "soak": {
+        "argv": ["/home/crabbox/field-canary/bin/openclaw-live-adapter", "--phase", "soak", "--state", "{stateDir}", "--artifact-dir", "{artifactDir}", "--output", "{contractPath}", "--member", "{memberId}", "--track", "{track}", "--cycle", "{cycle}"],
+        "timeoutSeconds": 60,
+        "contract": "kova.report.v1"
+      }
+    }
+  ]
+}

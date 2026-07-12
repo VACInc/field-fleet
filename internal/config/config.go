@@ -175,8 +175,8 @@ func (c *Config) Validate() error {
 				problems = append(problems, p+".id is invalid or duplicated")
 			}
 			providerIDs[lane.ID] = true
-			if lane.Engine != "ollama" && lane.Engine != "vllm" && lane.Engine != "llama.cpp" {
-				problems = append(problems, p+".engine must be ollama, vllm, or llama.cpp")
+			if lane.Engine != "ollama" && lane.Engine != "vllm" && lane.Engine != "llama.cpp" && lane.Engine != "hosted" {
+				problems = append(problems, p+".engine must be ollama, vllm, llama.cpp, or hosted")
 			}
 			if !safeLabel(lane.Model, 160) || !safeLabel(lane.Quantization, 64) || (lane.ToolCalling != "native" && lane.ToolCalling != "prompt" && lane.ToolCalling != "none") {
 				problems = append(problems, p+" requires model, quantization, and valid toolCalling")

@@ -51,7 +51,7 @@ usable by the existing ecosystem.
 Install the tagged release with:
 
 ```text
-go install github.com/VACInc/field-fleet/cmd/field-fleet@v1.0.0
+go install github.com/VACInc/field-fleet/cmd/field-fleet@v1.1.0
 ```
 
 Or build both binaries from a clone:
@@ -110,7 +110,7 @@ their interface and evidence, but it is not an untrusted-code sandbox; use the
 Observatory/Crabbox VM boundary for hostile skills and plugins.
 
 The generated report's `fieldFleet` extension carries channel mock/live
-identity and Ollama/vLLM/llama.cpp matrix receipts while remaining a valid
+identity and Ollama/vLLM/llama.cpp/hosted matrix receipts while remaining a valid
 `kova.report.v1` document.
 
 ## Operations

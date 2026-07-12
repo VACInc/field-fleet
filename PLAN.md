@@ -22,7 +22,7 @@ Credit for the upstream foundations and recovered design goes to **Shakker** and
    sterile environment, bounded private stdout/stderr, and no-follow,
    nonblocking phase-pinned contract files.
 5. Kova report/receipt, Crabline result, and local-provider receipt adapters.
-6. Mock/live channel evidence and Ollama/vLLM/llama.cpp model, quantization, and
+6. Mock/live channel evidence and Ollama/vLLM/llama.cpp/hosted model, quantization, and
    tool-calling matrix identity.
 7. Atomically published pending/final hash-chained cycle events, digest-bound
    retained-artifact manifests with tree-hashed degraded failure receipts,

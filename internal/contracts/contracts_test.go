@@ -60,6 +60,15 @@ func TestCurrentCrablineSingleAndSuiteContracts(t *testing.T) {
 	}
 }
 
+func TestHostedProviderReceipt(t *testing.T) {
+	t.Parallel()
+	raw := []byte(`{"schemaVersion":"fieldfleet.provider.receipt.v1","engine":"hosted","model":"MiniMax-M3","quantization":"provider-managed","toolCalling":"native","ok":true}`)
+	result, err := Validate("fieldfleet.provider.receipt.v1", raw)
+	if err != nil || result.Status != "PASS" || result.Engine != "hosted" || result.Model != "MiniMax-M3" {
+		t.Fatalf("hosted receipt: result=%+v err=%v", result, err)
+	}
+}
+
 func TestCrablineFieldClassBinding(t *testing.T) {
 	t.Parallel()
 	raw := []byte(`{"diagnostics":[],"fieldClass":"mock","fixtureId":"owned-roundtrip","mode":"roundtrip","ok":true,"providerId":"crabline-mock"}`)

@@ -435,7 +435,7 @@ func validateProvider(v map[string]any) (Result, error) {
 		}
 	}
 	engine := stringField(v, "engine")
-	if engine != "ollama" && engine != "vllm" && engine != "llama.cpp" {
+	if engine != "ollama" && engine != "vllm" && engine != "llama.cpp" && engine != "hosted" {
 		return Result{}, errors.New("provider receipt engine is invalid")
 	}
 	toolCalling := stringField(v, "toolCalling")

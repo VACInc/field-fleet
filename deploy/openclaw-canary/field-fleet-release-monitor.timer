@@ -1,0 +1,12 @@
+[Unit]
+Description=Check stable OpenClaw releases for Field Fleet
+
+[Timer]
+OnBootSec=15m
+OnUnitActiveSec=6h
+RandomizedDelaySec=15m
+Persistent=true
+Unit=field-fleet-release-monitor.service
+
+[Install]
+WantedBy=timers.target

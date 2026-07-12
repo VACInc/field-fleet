@@ -1,0 +1,26 @@
+[Unit]
+Description=Field Fleet OpenClaw release canary
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=crabbox
+Group=crabbox
+Environment=HOME=/home/crabbox
+Environment=NPM_CONFIG_CACHE=/var/cache/field-fleet-release-monitor/npm
+ExecStart=/home/crabbox/field-canary/bin/release-monitor
+CacheDirectory=field-fleet-release-monitor
+CacheDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/crabbox/.openclaw /home/crabbox/field-canary
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6

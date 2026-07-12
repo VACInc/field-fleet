@@ -60,6 +60,23 @@ func TestBoundsLaneEvidenceBeforeExecution(t *testing.T) {
 	}
 }
 
+func TestAcceptsHostedProviderLane(t *testing.T) {
+	root := t.TempDir()
+	report := Command{Argv: []string{filepath.Join(root, "adapter")}, TimeoutSeconds: 1, Contract: "kova.report.v1"}
+	upgrade := report
+	upgrade.Contract = "kova.run.receipt.v1"
+	providerCommand := Command{Argv: []string{filepath.Join(root, "adapter"), "{engine}", "{model}", "{quantization}", "{toolCalling}"}, TimeoutSeconds: 1, Contract: "fieldfleet.provider.receipt.v1"}
+	member := Member{
+		ID: "stable", Track: "stable", StateDir: filepath.Join(root, "state"),
+		Upgrade: upgrade, Smoke: report, Soak: report,
+		Providers: []ProviderLane{{ID: "minimax-m3", Engine: "hosted", Model: "MiniMax-M3", Quantization: "provider-managed", ToolCalling: "native", Command: providerCommand}},
+	}
+	c := Config{SchemaVersion: SchemaVersion, ArtifactRoot: filepath.Join(root, "artifacts"), Members: []Member{member}}
+	if err := c.Validate(); err != nil {
+		t.Fatalf("hosted provider rejected: %v", err)
+	}
+}
+
 func TestRequiresPhaseSpecificContracts(t *testing.T) {
 	command := Command{Argv: []string{filepath.Join(t.TempDir(), "adapter")}, TimeoutSeconds: 1, Contract: "kova.report.v1"}
 	c := Config{SchemaVersion: SchemaVersion, ArtifactRoot: filepath.Join(t.TempDir(), "artifacts"), Members: []Member{{ID: "stable", Track: "stable", StateDir: filepath.Join(t.TempDir(), "state"), Upgrade: command, Smoke: command, Soak: command}}}
